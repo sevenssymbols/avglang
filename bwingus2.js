@@ -8,7 +8,7 @@ const espOut = document.getElementById("espOut");
 
 async function pullWikt() {
     const keyWord = engIn.value
-    const url = `https://en.wiktionary.org/w/index.php?title=res&callback=?&action=raw&origin=*`;
+    const url = `https://en.wiktionary.org/w/index.php?title=res&callback=?&origin=*`;
     fetch(url)
         .then(response => console.log(response))
         .catch(error => console.log(error));
