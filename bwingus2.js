@@ -8,7 +8,7 @@ const espOut = document.getElementById("espOut");
 
 async function pullWikt() {
     const keyWord = engIn.value
-    const url = `https://en.wiktionary.org/w/api.php?titles=cloud&action=query&prop=extracts&format=json`;
+    const url = `https://en.wiktionary.org/w/api.php?titles=cloud&action=query&prop=extracts&format=json&origin=*`;
     fetch(url)
         .then(response => console.log(response))
         .catch(error => console.log(error));
