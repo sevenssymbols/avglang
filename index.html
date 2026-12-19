@@ -20,7 +20,7 @@
        })
          .then(data => {
            console.log(data);
-           resultText.innerHTML = data;
+           resultText.innerHTML = JSON.Parse(data);
        });
       };
     submitBtn.addEventListener("click", () => {
