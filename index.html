@@ -6,7 +6,7 @@
   </form>
   <script>
     const word = document.getElementById("word");
-    const baseURL = `https://en.wiktionary.org/w/api.php?action=query&format=json&origin=*&title=`
+    const baseURL = `https://en.wiktionary.org/w/api.php?action=query&format=json&origin=*&titles=`
     function pullWikt(searchTerm){
       const url = baseURL.concat(word);
       fetch(url)
