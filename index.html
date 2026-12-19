@@ -4,7 +4,7 @@
     <input type="text" id="word" name="word"></input><br>
     <input type="button" id="submitBtn" value="submit"></input>
   </form>
-  <span id="result">null</span>
+  <pre id="result">null</pre>
   <script>
     const resultText = document.getElementById("result");
     const word = document.getElementById("word");
@@ -20,7 +20,7 @@
        })
          .then(data => {
            console.log(data);
-           resultText.innerHTML = JSON.parse(data);
+           resultText.textContent = JSON.stringify(data, null, 2);
        });
       };
     submitBtn.addEventListener("click", () => {
