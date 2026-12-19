@@ -20,7 +20,7 @@
        })
          .then(data => {
            console.log(data);
-           resultText.textContent = JSON.stringify(data, null, 2);
+           resultText.textContent = JSON.stringify(data,'  ', 2);
        });
       };
     submitBtn.addEventListener("click", () => {
