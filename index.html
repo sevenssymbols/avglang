@@ -13,14 +13,14 @@
       const url = baseURL+word.value;
       const response = fetch(url);
        response.then((result) => {
-         return result.json
+         return result.json();
          console.log(result.url)
          console.log(result.ok)
          console.log(result.status)
        })
          .then(data => {
            console.log(data);
-           resultText = data;
+           document.getElementById("result") = data;
        });
       };
     submitBtn.addEventListener("click", () => {
