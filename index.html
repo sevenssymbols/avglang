@@ -8,7 +8,8 @@
   <script>
     const resultText = document.getElementById("result");
     const word = document.getElementById("word");
-    const baseURL = `https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&page=`
+    const baseURL = `https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=iwlinks&page=`
+    let wiktString = "null";
     function pullWikt(searchTerm){
       const url = baseURL+word.value;
       const response = fetch(url);
@@ -20,9 +21,14 @@
        })
          .then(data => {
            console.log(data);
-           resultText.textContent = JSON.stringify(data,null, 2);
+            wiktString = JSON.stringify(data,null, 2);
        });
       };
+    
+    function findWord(plainText){
+      resultText.textContent = wiktString.match(/XXXXXXXXXXX/g);
+    };
+    
     submitBtn.addEventListener("click", () => {
       pullWikt(word);
     });
