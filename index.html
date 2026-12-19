@@ -14,9 +14,10 @@
       const response = fetch(url);
        response.then((result) => {
          console.log(result.url)
-         console.log(result.status)
          console.log(result.ok)
+         console.log(result.status)
          console.log(result.headers)
+         console.log(await response.text())
        });
       };
     submitBtn.addEventListener("click", () => {
