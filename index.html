@@ -2,7 +2,7 @@
   <form>
     <label for="word">word:</label><br>
     <input type="text" id="word" name="word"></input><br>
-    <input type="button" value="submit"></input>
+    <input type="button" id="submitBtn" value="submit"></input>
   </form>
   <script>
     const word = document.getElementById("word");
@@ -10,12 +10,12 @@
     function pullWikt(searchTerm){
       const url = baseURL.concat(word);
       fetch(url)
-        .then(response => response.json())
-        .then(data => {
-         console.log(data);
-      })
-        .catch(error => {
-        console.error("Error:", error);
-      })};
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error('Error:', error));
+    };
+    submitBtn.addEventListener("click", () => {
+    pullWikt(word);
+    });
   </script>
 </body>
