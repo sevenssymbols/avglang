@@ -13,14 +13,12 @@
       const url = baseURL+word.value;
       const response = fetch(url);
        response.then((result) => {
-         return response.text();
          console.log(result.url)
          console.log(result.ok)
          console.log(result.status)
          console.log(result.headers)
-         console.log(response.json())
-       }).then((string) => {
-         resultText.innerHTML = string;});
+         console.log(response.text)
+       });
       };
     submitBtn.addEventListener("click", () => {
       pullWikt(word);
