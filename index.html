@@ -10,7 +10,8 @@
     const word = document.getElementById("word");
     const baseURL = `https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&page=`
     function pullWikt(searchTerm){
-      const url = baseURL+word.value;
+      //const url = baseURL+word.value;
+      const url = `https://en.wikipedia.org/w/api.php?action=parse&page=Wikipedia:Unusual_articles/Places_and_infrastructure&prop=wikitext&section=5&format=json&origin=*`
       const response = fetch(url);
        response.then((result) => {
          return result.json();
@@ -20,7 +21,7 @@
        })
          .then(data => {
            console.log(data);
-           resultText.textContent = JSON.stringify(data,'  ', 2);
+           resultText.textContent = JSON.stringify(data,null, 2);
        });
       };
     submitBtn.addEventListener("click", () => {
