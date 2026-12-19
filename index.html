@@ -7,7 +7,7 @@
   <script>
     const word = document.getElementById("word");
     const baseURL = `https://en.wiktionary.org/w/api.php?action=query&format=json&origin=*&title=`
-    function pullWikt(searchTerm) =
+    function pullWikt(searchTerm){
       const url = baseURL.concat(word);
       fetch(url)
         .then(response => response.json())
@@ -16,6 +16,6 @@
       })
         .catch(error => {
         console.error("Error:", error);
-  });
+      })};
   </script>
 </body>
