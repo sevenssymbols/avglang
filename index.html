@@ -17,11 +17,10 @@
          console.log(result.url)
          console.log(result.ok)
          console.log(result.status)
-         console.log(result.headers)
-         console.log(result.body)
        })
          .then(data => {
            console.log(data);
+           resultText = data;
        });
       };
     submitBtn.addEventListener("click", () => {
