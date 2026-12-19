@@ -22,7 +22,7 @@ $(document).ready(function() {
   $('#word').change(function() {
     var page = this.value;
     $('#wikiInfo').html('...please wait...');
-    $.getJSON(baseURL+'/w/api.php?action=parse&format=json&prop=text|revid|displaytitle&callback=?&page='+page,
+    $.getJSON(baseURL+'/w/api.php?action=parse&format=json&prop=extracts|revid|displaytitle&callback=?&page='+page,
     function(json) {
       if(json.parse.revid > 0) {
         showPage(page,json.parse.text['*']);
