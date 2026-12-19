@@ -102,7 +102,7 @@
             .of(lang)
             .toLowerCase();
 
-        const url = new URL(`https://${lang}.wiktionary.org/w/api.php`);
+        const url = new URL(`https://en.wiktionary.org/w/api.php`);
 
         url.search = new URLSearchParams({
             action: "parse",
