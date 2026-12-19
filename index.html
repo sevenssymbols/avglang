@@ -22,6 +22,7 @@
          .then(data => {
            console.log(data);
             wiktString = JSON.stringify(data,null, 2);
+           resultText.textContent = wiktString;
        });
       };
     
@@ -31,7 +32,6 @@
     
     submitBtn.addEventListener("click", () => {
       pullWikt(word);
-      resultText.textContent = wiktString;
     });
   </script>
 </body>
