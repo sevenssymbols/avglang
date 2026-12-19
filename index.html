@@ -4,15 +4,17 @@
     <input type="text" id="word" name="word"></input><br>
     <input type="button" id="submitBtn" value="submit"></input>
   </form>
+  <span id="result">null</span>
   <script>
+    const resultText = document.getElementById("result");
     const word = document.getElementById("word");
-    const baseURL = `https://en.wiktionary.org/w/api.php?action=query&prop=text&format=json&origin=*&titles=`
+    const baseURL = `https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&titles=`
     function pullWikt(searchTerm){
       const url = baseURL+word.value;
       fetch(url)
         .then(response => response.json())
-        .then(data => console.log(data))
-        .catch(error => console.error('Error:', error));
+        .then(data => resultText.innerHTML(data))
+        .catch(error => resultText.innerHTML('Error:', error));
     };
     submitBtn.addEventListener("click", () => {
       pullWikt(word);
