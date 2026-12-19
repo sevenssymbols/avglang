@@ -18,7 +18,7 @@ function show_result(data, language) {
 function translate() {
     $.each($('#target').val().split(','), function(ordinal, language) {
         $.ajax({
-            url: 'http://' + $('#origin').val() + '.wiktionary.org/w/api.php',
+            url: 'https://' + $('#origin').val() + '.wiktionary.org/w/api.php',
             data: {
                 action: 'query',
                 prop: 'iwlinks',
