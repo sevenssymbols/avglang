@@ -8,14 +8,14 @@
     const word = document.getElementById("word");
     const baseURL = `https://en.wiktionary.org/w/api.php?action=query&format=json&origin=*&titles=`
     function pullWikt(searchTerm){
-      const url = baseURL.concat(word);
+      const url = baseURL+word.value;
       fetch(url)
-    .then(response => response.json())
-    .then(data => console.log(data))
-    .catch(error => console.error('Error:', error));
+        .then(response => response.json())
+        .then(data => console.log(data))
+        .catch(error => console.error('Error:', error));
     };
     submitBtn.addEventListener("click", () => {
-    pullWikt(word);
+      pullWikt(word);
     });
   </script>
 </body>
