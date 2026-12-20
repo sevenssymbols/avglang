@@ -2,12 +2,15 @@
   <form>
     <label for="word">word:</label><br>
     <input type="text" id="word" name="word"></input><br>
+    <label for="target">target lang code:</label><br>
+    <input type="text" id="target" name="target"></input><br>
     <input type="button" id="submitBtn" value="submit"></input>
   </form>
   <pre id="result">null</pre>
   <script>
     const resultText = document.getElementById("result");
     const word = document.getElementById("word");
+    const targetLang = document.getElementById("target");
     const baseURL = `https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&page=`
     let wiktString = "null";
     function pullWikt(searchTerm){
@@ -22,13 +25,11 @@
          .then(data => {
            console.log(data);
             wiktString = JSON.stringify(data,null, 2);
-           resultText.textContent = wiktString;
+           //resultText.textContent = wiktString;
+           const re = new RegExp(`(?<=lang=\\\\"`+targetLang+`).*?(?=#)`);
+          resultText.textContent = wiktString.match(re);
        });
       };
-    
-    function findWord(plainText){
-      resultText.textContent = wiktString.match(/XXXXXXXXXXX/g);
-    };
     
     submitBtn.addEventListener("click", () => {
       pullWikt(word);
