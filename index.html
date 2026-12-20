@@ -27,9 +27,9 @@
             wiktString = JSON.stringify(data,null, 2);
         //const re = new RegExp(`(?<=lang=\\\"es).*?(?=#)`);
            //console.log(re);
-        const isolatedString = wiktString.match(/lang=\\"es/);
-        //resultText.textContent = isolatedString;
-           console.log(isolatedString);
+        const isolatedString = /lang=\\\"es/.test(wiktString);
+        console.log(isolatedString);
+
         resultText.textContent = wiktString;
            
        });
