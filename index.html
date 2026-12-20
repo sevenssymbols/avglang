@@ -26,6 +26,7 @@
            console.log(data);
             wiktString = JSON.stringify(data,null, 2);
         const re = new RegExp(`(?<=lang=\\\\"`+targetLang+`).*?(?=#)`);
+           console.log(re);
         const isolatedString = wiktString.match(re);
         //resultText.textContent = isolatedString;
            console.log(isolatedString);
