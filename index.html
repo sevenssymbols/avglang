@@ -25,7 +25,8 @@
          .then(data => {
            console.log(data);
             wiktString = JSON.stringify(data,null, 2);
-        const reBuild = `(?<=lang=\\\"`+targetLang+`).*?(?=#)`
+        //const reBuild = `(?<=lang=\\\"`+targetLang+`).*?(?=#)`
+          const reBuild = `(?<=lang=\\\"es).*?(?=#)`
         const re = new RegExp(reBuild);
            console.log(re);
         const isolatedString = wiktString.match(re);
