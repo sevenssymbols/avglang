@@ -25,13 +25,15 @@
          .then(data => {
            console.log(data);
             wiktString = JSON.stringify(data,null, 2);
-        
-        const re = `/(?<=lang=\\\"es).*?(?=#)/i`;
-           console.log(re);
-
-        const isolatedString = wiktString.match(re);
-        console.log(isolatedString);
-
+          let frontHalf = ['lang=\\\"',targetLang,'\\\"\u003E\u003Ca href=\\\"/wiki/']
+           const frontString = frontHalf.join("");
+           console.log(frontString);
+          let subString = wiktString.substring(
+                wiktString.indexOf(frontString) + 1, 
+                wiktString.lastIndexOf("#")
+              );
+           
+           
         resultText.textContent = wiktString;
            
        });
