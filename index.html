@@ -26,13 +26,16 @@
            console.log(data);
             wiktString = JSON.stringify(data,null, 2);
            //resultText.textContent = wiktString;
-           const re = new RegExp(`(?<=lang=\\\\"`+targetLang+`).*?(?=#)`);
-          resultText.textContent = wiktString.match(re);
        });
       };
+    function isolateWord(plainText){
+          const re = new RegExp(`(?<=lang=\\\\"`+targetLang+`).*?(?=#)`);
+          resultText.textContent = wiktString.match(re);
+    };
     
     submitBtn.addEventListener("click", () => {
       pullWikt(word);
+      isolateWord();
     });
   </script>
 </body>
