@@ -27,8 +27,9 @@
             wiktString = JSON.stringify(data,null, 2);
         const re = new RegExp(`(?<=lang=\\\\"`+targetLang+`).*?(?=#)`);
         const isolatedString = wiktString.match(re);
-        resultText.textContent = isolatedString;
-        //resultText.textContent = wiktString;
+        //resultText.textContent = isolatedString;
+           console.log(isolatedString);
+        resultText.textContent = wiktString;
        });
       };
     submitBtn.addEventListener("click", () => {
