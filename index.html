@@ -29,8 +29,9 @@
        });
       };
     function isolateWord(plainText){
-          const re = new RegExp(`(?<=lang=\\\\"`+targetLang+`).*?(?=#)`);
-          resultText.textContent = wiktString.match(re);
+        const re = new RegExp(`(?<=lang=\\\\"`+targetLang+`).*?(?=#)`);
+        const isolatedString = wiktString.match(re);
+        resultText.textContent = isolatedString;
     };
     
     submitBtn.addEventListener("click", () => {
