@@ -27,11 +27,11 @@
             wiktString = JSON.stringify(data,null, 2);
         //const re = new RegExp(`(?<=lang=\\\"es).*?(?=#)`);
            //console.log(re);
-        //const isolatedString = wiktString.match(re);
+        const isolatedString = wiktString.match(/lang=\\"es/);
         //resultText.textContent = isolatedString;
-           //console.log(isolatedString);
+           console.log(isolatedString);
         resultText.textContent = wiktString;
-           console.log(wiktString.includes("lang=\\\"es"));
+           
        });
       };
     submitBtn.addEventListener("click", () => {
