@@ -8,7 +8,7 @@
   <script>
     const resultText = document.getElementById("result");
     const word = document.getElementById("word");
-    const baseURL = `https://en.wiktionary.org/w/api.php?action=parse&parser=parsoid&format=json&origin=*&prop=text&page=`
+    const baseURL = `https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&page=`
     let wiktString = "null";
     function pullWikt(searchTerm){
       const url = baseURL+word.value;
