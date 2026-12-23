@@ -6,8 +6,14 @@
     dhhdhhdhehhg<br>
     <input id="word1" placeholder=word1></input><br>
     <button id="button">Submit</button>
+    <p id=outputArray></p>
+    <p></p>
   </body>
   <script>
-    
+    const outputArray = document.getElementById("outputArray");
+    let word1 = document.getElementById("word1");
+      resultString = Array.from(word1);
+    outputArray.textContent = resultString;
+      
   </script>
 </html>
